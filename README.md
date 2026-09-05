@@ -75,6 +75,10 @@ The structure keeps UI logic, business rules, and database access separated with
 
 ![Rental Contract Details](Screenshots/RentalContractDetails.png)
 
+### Rental Payment
+
+![Rental Payment](Screenshots/RentalContractDetails_Payment.png)
+
 ### Sale Contract Details
 
 ![Sale Contract Details](Screenshots/SaleContractShowDetails.png)
