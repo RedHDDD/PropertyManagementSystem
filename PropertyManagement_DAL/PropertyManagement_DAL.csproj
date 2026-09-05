@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import
+    Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+    Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"
+  />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9731B1A2-4E3B-4D29-A088-AC87864E8746}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PropertyManagement_DAL</RootNamespace>
+    <AssemblyName>PropertyManagement_DAL</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Clients_DAL\ClientData.cs" />
+    <Compile Include="Contracts_DAL\PaymentData.cs" />
+    <Compile Include="Contracts_DAL\RentalContractData.cs" />
+    <Compile Include="Contracts_DAL\RentalInstallmentData.cs" />
+    <Compile Include="Contracts_DAL\SaleContractData.cs" />
+    <Compile Include="Dashboard_DAL\DashboardData.cs" />
+    <Compile Include="Logs.cs" />
+    <Compile Include="clsDataAccessSettings.cs" />
+    <Compile Include="Lookups_DAL\AirConditionTypeData.cs" />
+    <Compile Include="Lookups_DAL\CategoryData.cs" />
+    <Compile Include="Lookups_DAL\CityData.cs" />
+    <Compile Include="Lookups_DAL\ContractStatusData.cs" />
+    <Compile Include="Lookups_DAL\CountryData.cs" />
+    <Compile Include="Lookups_DAL\DistrictData.cs" />
+    <Compile Include="Lookups_DAL\FeatureData.cs" />
+    <Compile Include="Lookups_DAL\PaymentMethodData.cs" />
+    <Compile Include="Properties_DAL\CommercialPropertyDetailData.cs" />
+    <Compile Include="Properties_DAL\OwnerData.cs" />
+    <Compile Include="Properties_DAL\PropertyData.cs" />
+    <Compile Include="Properties_DAL\ResidentialPropertyDetailData.cs" />
+    <Compile Include="Properties_DAL\UnitFeatureData.cs" />
+    <Compile Include="Users_DAL\RoleData.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Users_DAL\UserData.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

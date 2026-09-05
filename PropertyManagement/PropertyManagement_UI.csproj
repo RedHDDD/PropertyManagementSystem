@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import
+    Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+    Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"
+  />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BF1A30FB-D635-4822-853F-476EA54D51AA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PropertyManagement</RootNamespace>
+    <AssemblyName>PropertyManagement</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp></NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AntdUI, Version=2.4.5.0, Culture=neutral, PublicKeyToken=0e24e5118ea3d6af, processorArchitecture=MSIL">
+      <HintPath>..\packages\AntdUI.2.4.5\lib\net48\AntdUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core, Version=1.0.4191.47, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4191.47\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4191.47\lib\net462\Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf, Version=1.0.4191.47, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4191.47\lib\net462\Microsoft.Web.WebView2.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\Appicons.cs" />
+    <Compile Include="Helpers\DataTableSearcher.cs" />
+    <Compile Include="Helpers\EnglishLocalizer.cs" />
+    <Compile Include="frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\Global.cs" />
+    <Compile Include="Helpers\IRefreshable.cs" />
+    <Compile Include="Helpers\NotificationAntdUIStyle.cs" />
+    <Compile Include="Helpers\TableContextMenu.cs" />
+    <Compile Include="Helpers\TablePager.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControlsForms\Clients\ucClientsAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Clients\ucClientsAddEdit.Designer.cs">
+      <DependentUpon>ucClientsAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Clients\ucClientShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Clients\ucClientShowInfo.Designer.cs">
+      <DependentUpon>ucClientShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Owners\ucOwnersAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Owners\ucOwnersAddEdit.Designer.cs">
+      <DependentUpon>ucOwnersAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Owners\ucOwnerShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Owners\ucOwnerShowInfo.Designer.cs">
+      <DependentUpon>ucOwnerShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Clients\ucClients.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Clients\ucClients.Designer.cs">
+      <DependentUpon>ucClients.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Payments\ucRentalPayments.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Payments\ucRentalPayments.Designer.cs">
+      <DependentUpon>ucRentalPayments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucCommercialUnitAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucCommercialUnitAddEdit.Designer.cs">
+      <DependentUpon>ucCommercialUnitAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucCommercialUnitShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucCommercialUnitShowInfo.Designer.cs">
+      <DependentUpon>ucCommercialUnitShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucPropertiesAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucPropertiesAddEdit.Designer.cs">
+      <DependentUpon>ucPropertiesAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucPropertyShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucPropertyShowInfo.Designer.cs">
+      <DependentUpon>ucPropertyShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucResidentialUnitAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucResidentialUnitAddEdit.Designer.cs">
+      <DependentUpon>ucResidentialUnitAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucResidentialUnitShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucResidentialUnitShowInfo.Designer.cs">
+      <DependentUpon>ucResidentialUnitShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucUnits.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucUnits.Designer.cs">
+      <DependentUpon>ucUnits.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\RentalContracts\ucRentalContractsAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\RentalContracts\ucRentalContractsAddEdit.Designer.cs">
+      <DependentUpon>ucRentalContractsAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\RentalContracts\ucRentalContractShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\RentalContracts\ucRentalContractShowInfo.Designer.cs">
+      <DependentUpon>ucRentalContractShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\SaleContracts\ucSaleContractsAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\SaleContracts\ucSaleContractsAddEdit.Designer.cs">
+      <DependentUpon>ucSaleContractsAddEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\SaleContracts\ucSaleContractShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\SaleContracts\ucSaleContractShowInfo.Designer.cs">
+      <DependentUpon>ucSaleContractShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\ucDashboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\ucDashboard.Designer.cs">
+      <DependentUpon>ucDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Owners\ucOwners.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Owners\ucOwners.Designer.cs">
+      <DependentUpon>ucOwners.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucProperties.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Property_\ucProperties.Designer.cs">
+      <DependentUpon>ucProperties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\RentalContracts\ucRentalContracts.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\RentalContracts\ucRentalContracts.Designer.cs">
+      <DependentUpon>ucRentalContracts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\SaleContracts\ucSaleContracts.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\SaleContracts\ucSaleContracts.Designer.cs">
+      <DependentUpon>ucSaleContracts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\ucAbout.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\ucAbout.Designer.cs">
+      <DependentUpon>ucAbout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\frmChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\frmChangePassword.Designer.cs">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\ucUsers.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\ucUsers.Designer.cs">
+      <DependentUpon>ucUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\ucUserShowInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\ucUserShowInfo.Designer.cs">
+      <DependentUpon>ucUserShowInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\ucUsersAddEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControlsForms\Users\ucUsersAddEdit.Designer.cs">
+      <DependentUpon>ucUsersAddEdit.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="UserControlsForms\Clients\ucClientsAddEdit.resx">
+      <DependentUpon>ucClientsAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Clients\ucClientShowInfo.resx">
+      <DependentUpon>ucClientShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Owners\ucOwnersAddEdit.resx">
+      <DependentUpon>ucOwnersAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Owners\ucOwnerShowInfo.resx">
+      <DependentUpon>ucOwnerShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Clients\ucClients.resx">
+      <DependentUpon>ucClients.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Payments\ucRentalPayments.resx">
+      <DependentUpon>ucRentalPayments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucCommercialUnitAddEdit.resx">
+      <DependentUpon>ucCommercialUnitAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucCommercialUnitShowInfo.resx">
+      <DependentUpon>ucCommercialUnitShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucPropertiesAddEdit.resx">
+      <DependentUpon>ucPropertiesAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucPropertyShowInfo.resx">
+      <DependentUpon>ucPropertyShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucResidentialUnitAddEdit.resx">
+      <DependentUpon>ucResidentialUnitAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucResidentialUnitShowInfo.resx">
+      <DependentUpon>ucResidentialUnitShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucUnits.resx">
+      <DependentUpon>ucUnits.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\RentalContracts\ucRentalContractsAddEdit.resx">
+      <DependentUpon>ucRentalContractsAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\RentalContracts\ucRentalContractShowInfo.resx">
+      <DependentUpon>ucRentalContractShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\SaleContracts\ucSaleContractsAddEdit.resx">
+      <DependentUpon>ucSaleContractsAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\SaleContracts\ucSaleContractShowInfo.resx">
+      <DependentUpon>ucSaleContractShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\ucDashboard.resx">
+      <DependentUpon>ucDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Owners\ucOwners.resx">
+      <DependentUpon>ucOwners.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Property_\ucProperties.resx">
+      <DependentUpon>ucProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\RentalContracts\ucRentalContracts.resx">
+      <DependentUpon>ucRentalContracts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\SaleContracts\ucSaleContracts.resx">
+      <DependentUpon>ucSaleContracts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\ucAbout.resx">
+      <DependentUpon>ucAbout.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Users\frmChangePassword.resx">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Users\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Users\ucUsers.resx">
+      <DependentUpon>ucUsers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Users\ucUserShowInfo.resx">
+      <DependentUpon>ucUserShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControlsForms\Users\ucUsersAddEdit.resx">
+      <DependentUpon>ucUsersAddEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PropertyManagement_BLL\PropertyManagement_BLL.csproj">
+      <Project>{0e84c666-0045-4347-83e9-7bc7509ccf60}</Project>
+      <Name>PropertyManagement_BLL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import
+    Project="..\packages\Microsoft.Web.WebView2.1.0.4191.47\build\Microsoft.Web.WebView2.targets"
+    Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4191.47\build\Microsoft.Web.WebView2.targets')"
+  />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error
+      Condition="!Exists('..\packages\Microsoft.Web.WebView2.1.0.4191.47\build\Microsoft.Web.WebView2.targets')"
+      Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Web.WebView2.1.0.4191.47\build\Microsoft.Web.WebView2.targets'))"
+    />
+  </Target>
+</Project>
