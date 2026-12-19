@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Property Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Property Management</a>
+    <nav class="menu">
+      <a class="active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>Properties</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Owners</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg>Clients</a>
+      <div class="menu-label">Contracts</div>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Sale Contracts</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Rental Contracts</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Rental Payments</a>
+      <div class="menu-label">System</div>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg>Users</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About</a>
+    </nav>
+    <div class="user-box"><span class="avatar" id="av">TU</span><div><b id="uname">TestUser</b><small>Administrator</small></div>
+      <a href="login.html" title="Sign out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="crumb">Home / <b>Dashboard</b></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search contracts, clients…"></label>
+      <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge-dot"></span></button>
+    </header>
+
+    <main class="content">
+      <div class="page-head reveal">
+        <div><h1 id="hello">Dashboard</h1><p>Here's what's happening across your properties today.</p></div>
+        <a class="btn btn-primary" href="#">+ New contract</a>
+      </div>
+
+      <section class="kpis">
+        <div class="kpi reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></span><small>Total Properties</small><b data-count="5021">0</b><span class="trend">+3.2% this month</span></div>
+        <div class="kpi reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><small>Active Rental Contracts</small><b data-count="1893">0</b><span class="trend">+48 this month</span></div>
+        <div class="kpi reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/></svg></span><small>Active Clients</small><b data-count="3381">0</b><span class="trend">+2.1% this month</span></div>
+        <div class="kpi reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><small>Due / Upcoming Installments</small><b data-count="127">0</b><span class="trend warn">Within the next 7 days</span></div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card reveal">
+          <div class="card-head"><h3>Recent Rental Contracts</h3><a href="#">View all</a></div>
+          <div class="table-wrap">
+            <table id="contracts">
+              <thead><tr><th>Contract</th><th>Client</th><th>Property</th><th>Start date</th><th>End date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#3507</td><td><span class="who"><span class="avatar">NA</span>Noura Ali Alyami</span></td><td>Residential #27523</td><td>Sep 1, 2026</td><td>Sep 1, 2027</td><td><span class="status s-active">Active</span></td></tr>
+                <tr><td>#3506</td><td><span class="who"><span class="avatar">FA</span>Faisal Nasser Alrashidi</span></td><td>Residential #27522</td><td>Sep 2, 2027</td><td>Sep 1, 2028</td><td><span class="status s-pending">Upcoming</span></td></tr>
+                <tr><td>#3505</td><td><span class="who"><span class="avatar">SA</span>Sarah Salman Aljuhani</span></td><td>Residential #27522</td><td>Sep 1, 2026</td><td>Sep 1, 2027</td><td><span class="status s-active">Active</span></td></tr>
+                <tr><td>#3504</td><td><span class="who"><span class="avatar">FA</span>Faisal Nasser Alrashidi</span></td><td>Property #5019</td><td>Sep 1, 2026</td><td>Jan 31, 2027</td><td><span class="status s-active">Active</span></td></tr>
+                <tr><td>#3503</td><td><span class="who"><span class="avatar">FA</span>Faisal Nasser Alrashidi</span></td><td>Property #5018</td><td>Sep 1, 2025</td><td>Aug 1, 2026</td><td><span class="status s-completed">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-head"><h3>Due / Upcoming Installments</h3><a href="#">View all</a></div>
+          <div class="due-list">
+            <div class="due"><span class="avatar">AS</span><div class="info"><b>Abdulaziz Salman Alshahri</b><small>Due Sep 5, 2026</small></div><div class="amt"><b>18,000.00</b><span class="status s-pending">Due soon</span></div></div>
+            <div class="due"><span class="avatar">NA</span><div class="info"><b>Nasser Abdulrahman Altamimi</b><small>Due Sep 5, 2026</small></div><div class="amt"><b>13,500.00</b><span class="status s-pending">Due soon</span></div></div>
+            <div class="due"><span class="avatar">DA</span><div class="info"><b>Dana Saleh Almutairi</b><small>Due Sep 5, 2026</small></div><div class="amt"><b>8,000.00</b><span class="status s-overdue">Overdue</span></div></div>
+            <div class="due"><span class="avatar">NA</span><div class="info"><b>Nasser Abdulrahman Altamimi</b><small>Due Sep 5, 2026</small></div><div class="amt"><b>17,500.00</b><span class="status s-pending">Due soon</span></div></div>
+            <div class="due"><span class="avatar">MA</span><div class="info"><b>Majed Mohammed Alomari</b><small>Due Sep 5, 2026</small></div><div class="amt"><b>9,500.00</b><span class="status s-pending">Due soon</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card reveal">
+          <div class="card-head"><h3>Payments collected</h3><span class="crumb">Last 8 months</span></div>
+          <div class="card-body"><div class="chart">
+            <div class="bar"><i style="height:48%"></i><span>Jan</span></div><div class="bar"><i style="height:60%"></i><span>Feb</span></div>
+            <div class="bar"><i style="height:55%"></i><span>Mar</span></div><div class="bar"><i style="height:72%"></i><span>Apr</span></div>
+            <div class="bar"><i style="height:66%"></i><span>May</span></div><div class="bar"><i style="height:84%"></i><span>Jun</span></div>
+            <div class="bar"><i style="height:78%"></i><span>Jul</span></div><div class="bar"><i style="height:92%"></i><span>Aug</span></div>
+          </div></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-head"><h3>Occupancy by type</h3></div>
+          <div class="card-body occupancy">
+            <div class="occ-row"><div>Residential units <span>86%</span></div><div class="track"><i style="width:86%"></i></div></div>
+            <div class="occ-row"><div>Commercial units <span>71%</span></div><div class="track"><i style="width:71%"></i></div></div>
+            <div class="occ-row"><div>Villas <span>64%</span></div><div class="track"><i style="width:64%"></i></div></div>
+            <div class="occ-row"><div>Land <span>38%</span></div><div class="track"><i style="width:38%"></i></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+// user from login
+let u = 'TestUser'; try { u = sessionStorage.getItem('pms-user') || u; } catch (_) {}
+document.getElementById('uname').textContent = u;
+document.getElementById('av').textContent = u.slice(0, 2).toUpperCase();
+document.getElementById('hello').textContent = 'Welcome back, ' + u;
+
+// mobile menu
+document.getElementById('menuBtn').onclick = (e) => { e.stopPropagation(); document.body.classList.toggle('nav-open'); };
+document.addEventListener('click', (e) => { if (!e.target.closest('.sidebar')) document.body.classList.remove('nav-open'); });
+
+// count-up KPIs
+document.querySelectorAll('[data-count]').forEach(el => {
+  const to = +el.dataset.count, t0 = performance.now();
+  const tick = (t) => { const p = Math.min((t - t0) / 1100, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+});
+
+// table search
+document.getElementById('q').oninput = (e) => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('#contracts tbody tr').forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none');
+};
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
